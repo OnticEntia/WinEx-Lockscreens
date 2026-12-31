@@ -3,5 +3,5 @@ iris	1.1	WinEx	iris.hlsl	module.txt
 #files	iris	c66b94220afb3902	3e547636deadcdff
 shutter	1.1	WinEx	module.txt	shutter.hlsl
 #files	shutter	f8f6fcaeea0e8091	e309ffae50cacf6d
-veil	1.0	WinEx	module.txt	veil.hlsl
-#files	veil	59dc976af148fd07	f7eaaabe92192794
+veil	1.1	WinEx	module.txt	veil.hlsl
+#files	veil	087ea05989d5e150	8b2c610800c441f1

@@ -1,4 +1,4 @@
 WinEx module catalog 1
 iris	1.1	lockscreen	WinEx	Mechanical	-	1.1:96c459ca61072edf	Aperture Iris	Precision dark-titanium mechanical iris blades rotating shut with concentric machined housing rings.	-	-	1798756753
-shutter	1.1	lockscreen	WinEx	Architectural	-	1.1:931308b752589d69	Carbon Shutters	Motorized anodized-carbon louvers sliding and tilting shut with recessed guide rails and edge glow.	-	-	1798756753
-veil	1.0	lockscreen	WinEx	Minimal	-	1.0:3f6f50d9413932c7	Frosted Veil	Minimalist smoked and frosted prism-glass curtains with soft drifting caustics and fine dispersion edges.	-	-	1798683323
+shutter	1.1	lockscreen	WinEx	Architectural	-	1.1:931308b752589d69	Carbon Shutters	Motorized anodized-carbon louvers sliding and tilting shut with recessed guide rails and edge glow.	-	-	1798756754
+veil	1.1	lockscreen	WinEx	Minimal	-	1.1:6b618d793291da35	Frosted Veil	Minimalist smoked and frosted prism-glass curtains with soft drifting caustics and fine dispersion edges.	-	-	1798756754

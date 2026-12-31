@@ -6,8 +6,10 @@ that WinEx draws over your monitors when idle or locking.
 
 Download WinEx from <https://onticentia.ai/dl/winex>.
 
-WinEx fetches from this collection when you choose **Get modules** in its
-Library, or run:
+Lock screens need WinEx 0.10.0 or newer. Pick them one at a time on the
+**Store** page of WinEx's Settings, and choose the one to use on the **Lock
+screen** page. **Get modules** there fetches everything you are missing
+from the three official collections, as does:
 
 ```powershell
 winex --fetch
@@ -45,7 +47,7 @@ you to judge.
 
 WinEx keeps where each module was installed from, and goes by that, not
 by what a module says about itself. A module that did not come from the
-official collections carries a mark on its Library card, **Not official**
+official collections carries a mark on its card, **Not official**
 or **Local**, with its source named. No other collection can replace a
 lock screen you fetched from this one, even if it lists the same id and
 the same author.
@@ -68,10 +70,14 @@ in it are reserved.
 How modules are written, with everything a shader can use, is in
 [MODULES.md](https://github.com/OnticEntia/WinEx-Widgets/blob/main/MODULES.md).
 
-`kind=lockscreen` support and its shader contract are being wired into
-WinEx alongside this repository. Once published in WinEx, modules here
-follow the same manifest, preview, and `index.txt` format as Widgets and
-Wallpapers.
+A lock screen's manifest says `format=32` and `kind=lockscreen`. To start
+from a working one, run:
+
+```powershell
+winex --new-module lockscreen my-lockscreen
+```
+
+Lock screens cannot go online.
 
 ## Hosting your own collection
 
@@ -104,7 +110,7 @@ That installs the modules they are missing and updates the ones that
 came from your address, when their `version` has changed. A module they
 already have from another source under the same id is skipped, with the
 reason given, and the rest is installed. Your modules are marked **Not
-official** in their Library, with your address named.
+official** on their cards, with your address named.
 
 ## Publishing a change
 

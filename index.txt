@@ -1,6 +1,6 @@
 WinEx module index 1
-iris	1.0	WinEx	iris.hlsl	module.txt
-#files	iris	42e91541d1110409	5ed2849d4299c27d
+iris	1.1	WinEx	iris.hlsl	module.txt
+#files	iris	c66b94220afb3902	3e547636deadcdff
 shutter	1.0	WinEx	module.txt	shutter.hlsl
 #files	shutter	eb5749f3d0151565	a40e009a249c04c6
 veil	1.0	WinEx	module.txt	veil.hlsl

@@ -19,7 +19,7 @@ float4 lockscreen(float2 uv, float2 px)
     float2 q = p - c;
     float r = length(q);
 
-    // Reach guaranteed to cover all four corners on ultrawide / asymmetric spans.
+    // Extent used for shading falloff.
     float max_r = length(float2(max(span_L, span_R), 0.56)) + 0.12;
 
     // Option decoding: choice values are 0-based indices (0 -> 6, 1 -> 8, 2 -> 12).
@@ -32,8 +32,38 @@ float4 lockscreen(float2 uv, float2 px)
     // Smooth closing motion that shows an iconic circular/polygonal iris at mid-close.
     float close = smoothstep(0.0, 1.0, progress);
     float open_t = 1.0 - close;
-    float r_open = pow(max(open_t, 0.0), 1.25) * max_r * 1.18;
     float twist = open_t * 0.92;
+
+    // The picture's edges around the aperture centre: the monitor, or with one
+    // shared anchor the whole canvas (taller, offset or stacked monitors).
+    float2 lo = float2(-span_L, -0.5);
+    float2 hi = float2(span_R, 0.5);
+    if (wx_curtain_single > 0.5)
+    {
+        lo.y = min(lo.y, p.y - px.y * aa);
+        hi.y = max(hi.y, p.y + (resolution.y - px.y) * aa);
+    }
+    lo -= c;
+    hi -= c;
+
+    // Start with every blade edge just outside the farthest corner it faces,
+    // so nothing is covered at 0 and the first blade enters right away.
+    float reach = 0.0;
+    [unroll]
+    for (int b = 0; b < 12; b++)
+    {
+        if (b < n_blades)
+        {
+            float start_ang = 0.92 + (float)b * (WX_TAU / fn);
+            float2 start_dir = float2(cos(start_ang), sin(start_ang));
+            float2 far_corner = max(start_dir * lo, start_dir * hi);
+            reach = max(reach, far_corner.x + far_corner.y);
+        }
+    }
+    // Across several monitors the blades travel faster at first, so the one with
+    // the clock (reach about 1.02 on 16:9) does not wait long for its turn.
+    float ease = 1.25 + clamp(log2(reach / 1.02), 0.0, 1.5);
+    float r_open = pow(max(open_t, 0.0), ease) * (reach + 0.004);
 
     // Subtle logarithmic swirl on blade overlap seams while keeping the aperture opening crisp.
     float swirl = 0.24 * (smoothstep(0.0, 0.90, r) - smoothstep(0.0, 0.90, r_open));
@@ -84,7 +114,8 @@ float4 lockscreen(float2 uv, float2 px)
         }
     }
 
-    float blade_mask = saturate(0.5 + ap_d / (aa * 1.35));
+    float sealed = smoothstep(0.97, 1.0, progress); // no see-through pixel at the hub once shut
+    float blade_mask = saturate(0.5 + ap_d / (aa * 1.35) + sealed);
 
     // --- Blade surface shading (dark brushed titanium) ---
     float fk = (float)top_k;

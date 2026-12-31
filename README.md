@@ -117,16 +117,16 @@ official** on their cards, with your address named.
 1. Put the module's folder here. Its manifest says `kind=lockscreen`.
 2. When you change a module that is already here, raise its `version`.
    WinEx only fetches a module again when its version has changed.
-3. Write the index whenever a module is added or removed, gains or loses
-   a file, or changes its `version`:
+3. Write the index after any change to a module, and when one is added or
+   removed:
 
    ```powershell
    winex --index .
    ```
 
-4. Commit `index.txt` with your change and push to `main`. WinEx reads
-   the collection from there over HTTPS, so a change is live once it is
-   pushed.
+4. Commit `index.txt`, `catalog.txt` and `previews/` together with the
+   module's files and push to `main`. WinEx reads the collection from
+   there over HTTPS, so a change is live once it is pushed.
 
 `index.txt` lists each module's id, version, author and files, because a
 program reading over HTTPS cannot list a folder.

@@ -23,13 +23,24 @@ float4 lockscreen(float2 uv, float2 px)
 
     // Horizontal interlock sits slightly above the clock band (0.02..0.28).
     float seam_y = -0.06;
-    float top_edge = lerp(-0.505, seam_y, close);
-    float bot_edge = lerp(0.505, seam_y, close);
+
+    // Both halves start just outside the picture. With one shared anchor the
+    // canvas can reach past the anchor monitor (taller or stacked monitors).
+    float top_start = -0.505;
+    float bot_start = 0.505;
+    if (wx_curtain_single > 0.5)
+    {
+        top_start = min(top_start, p.y - px.y * aa - 0.005);
+        bot_start = max(bot_start, p.y + (resolution.y - px.y) * aa + 0.005);
+    }
+    float top_edge = lerp(top_start, seam_y, close);
+    float bot_edge = lerp(bot_start, seam_y, close);
 
     float dist_top = top_edge - p.y;
     float dist_bot = p.y - bot_edge;
     float dist_in = max(dist_top, dist_bot);
-    float shutter_mask = saturate(0.5 + dist_in / (aa * 1.4));
+    float sealed = smoothstep(0.97, 1.0, progress); // no see-through line at the seam once shut
+    float shutter_mask = saturate(0.5 + dist_in / (aa * 1.4) + sealed);
     float is_top = step(dist_bot, dist_top);
     float local_y = max(dist_in, 0.0);
 

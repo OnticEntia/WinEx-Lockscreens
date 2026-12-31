@@ -1,7 +1,7 @@
 format=32
 kind=lockscreen
 author=WinEx
-version=1.0
+version=1.1
 entry=shutter.hlsl
 category=Architectural
 name=Carbon Shutters

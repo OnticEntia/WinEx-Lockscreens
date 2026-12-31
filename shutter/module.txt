@@ -1,0 +1,11 @@
+format=32
+kind=lockscreen
+author=WinEx
+version=1.0
+entry=shutter.hlsl
+category=Architectural
+name=Carbon Shutters
+description=Motorized anodized-carbon louvers sliding and tilting shut with recessed guide rails and edge glow.
+option=slats,slider,Slats,12,6,20
+option=sheen,slider,Metallic sheen,0.65,0,1
+option=tint,colour,Edge glow,accent

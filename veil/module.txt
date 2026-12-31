@@ -1,0 +1,11 @@
+format=32
+kind=lockscreen
+author=WinEx
+version=1.0
+entry=veil.hlsl
+category=Minimal
+name=Frosted Veil
+description=Minimalist smoked and frosted prism-glass curtains with soft drifting caustics and fine dispersion edges.
+option=frosted,slider,Frosting,0.6,0,1
+option=caustics,slider,Caustic light,0.55,0,1
+option=tint,colour,Glass tint,accent

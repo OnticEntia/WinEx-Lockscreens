@@ -1,0 +1,11 @@
+format=32
+kind=lockscreen
+author=WinEx
+version=1.0
+entry=iris.hlsl
+category=Mechanical
+name=Aperture Iris
+description=Precision dark-titanium mechanical iris blades rotating shut with concentric machined housing rings.
+option=blades,choice,Blades,8,6|8|12
+option=glow,slider,Seal glow,0.75,0,1
+option=tint,colour,Rim light,accent

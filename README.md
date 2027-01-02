@@ -6,10 +6,10 @@ that WinEx draws over your monitors when idle or locking.
 
 Download WinEx from <https://onticentia.ai/dl/winex>.
 
-Lock screens need WinEx 0.10.0 or newer. Pick them one at a time on the
-**Store** page of WinEx's Settings, and choose the one to use on the **Lock
-screen** page. **Get the whole Store** gets everything you are missing
-from the three official collections, as does:
+Lock screens need WinEx 0.10.0 or newer. Open the **Lock screen** page of
+WinEx's Settings: **Discover** is where you get them, one at a time, and
+**Installed** is where you choose the one to use. To get everything you are
+missing from the three official collections at once:
 
 ```powershell
 winex --fetch
